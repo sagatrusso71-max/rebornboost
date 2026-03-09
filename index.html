@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Reborn Boost</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#050505;
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+header{
+padding:30px;
+border-bottom:1px solid #00a2ff;
+background:#000;
+}
+
+h1{
+color:#00a2ff;
+font-size:45px;
+letter-spacing:4px;
+text-shadow:0 0 10px #00a2ff;
+}
+
+.container{
+margin-top:80px;
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+padding:20px;
+}
+
+.card{
+background:rgba(20,20,20,0.9);
+padding:30px;
+width:270px;
+border-radius:12px;
+border:1px solid #00a2ff;
+box-shadow:0 0 25px rgba(0,162,255,0.5);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 40px #00a2ff;
+}
+
+.card h2{
+color:#00a2ff;
+margin-bottom:15px;
+}
+
+.card p{
+font-size:14px;
+line-height:1.6;
+}
+
+button{
+margin-top:20px;
+width:100%;
+padding:12px;
+border:none;
+background:#111;
+color:white;
+border-radius:6px;
+font-size:15px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#00a2ff;
+}
+
+.experience{
+margin-top:120px;
+padding:50px 20px;
+}
+
+.experience-box{
+max-width:700px;
+margin:auto;
+background:#111;
+padding:40px;
+border-radius:12px;
+border:1px solid #00a2ff;
+box-shadow:0 0 25px rgba(0,162,255,0.5);
+}
+
+.experience-box h2{
+color:#00a2ff;
+margin-bottom:20px;
+font-size:28px;
+}
+
+.experience-box p{
+font-size:15px;
+line-height:1.8;
+}
+
+footer{
+margin-top:100px;
+padding:25px;
+border-top:1px solid #00a2ff;
+background:black;
+}
+
+@media(max-width:700px){
+
+.container{
+flex-direction:column;
+align-items:center;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<header>
+<h1>REBORN BOOST</h1>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Sobre</h2>
+<p>
+A Reborn Boost é focada em otimização e desempenho para jogos.
+Nosso objetivo é melhorar sua experiência e aumentar o FPS.
+</p>
+<a href="https://discord.gg/rebornboost" target="_blank">
+<button>Entrar no Discord</button>
+</a>
+</div>
+
+<div class="card">
+<h2>Otimização</h2>
+<p>
+Guias e configurações para melhorar
+o desempenho do seu PC e aumentar
+o FPS nos jogos.
+</p>
+<a href="https://discord.gg/rebornboost" target="_blank">
+<button>Ver Otimizações</button>
+</a>
+</div>
+
+<div class="card">
+<h2>Rede Social</h2>
+<p>
+Acompanhe conteúdos sobre otimização,
+dicas de desempenho e novidades.
+</p>
+<a href="https://www.tiktok.com/@rebornboostfps" target="_blank">
+<button>Ver TikTok</button>
+</a>
+</div>
+
+</div>
+
+<div class="experience">
+
+<div class="experience-box">
+
+<h2>Mais de 5 anos de experiência</h2>
+
+<p>
+Trabalhamos há mais de <b>5 anos</b> com otimização avançada de sistemas,
+configurações de desempenho e melhoria de FPS em jogos.
+
+Nossa experiência vem de anos testando configurações,
+analisando desempenho de hardware e ajudando jogadores
+a extraírem o máximo do seu PC.
+</p>
+
+</div>
+
+</div>
+
+<footer>
+© Reborn Boost
+</footer>
+
+<script>
+
+const canvas=document.getElementById("stars")
+const ctx=canvas.getContext("2d")
+
+canvas.width=window.innerWidth
+canvas.height=window.innerHeight
+
+let stars=[]
+
+for(let i=0;i<250;i++){
+stars.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+size:Math.random()*2,
+speed:Math.random()*0.5
+})
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height)
+
+ctx.fillStyle="#00a2ff"
+
+stars.forEach(star=>{
+
+ctx.beginPath()
+ctx.arc(star.x,star.y,star.size,0,Math.PI*2)
+ctx.fill()
+
+star.y+=star.speed
+
+if(star.y>canvas.height){
+star.y=0
+star.x=Math.random()*canvas.width
+}
+
+})
+
+requestAnimationFrame(draw)
+
+}
+
+draw()
+
+</script>
+
+</body>
+</html>
